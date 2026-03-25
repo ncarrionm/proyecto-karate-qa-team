@@ -1,0 +1,6 @@
+codigo,nombre,medida,marca,categoria,precio,stock,estado,descripcion
+P0004,Laptop HP,UND,Generico,Repuestos,3500.00,48,3,Ploma 14 pulgadas
+P0005,Mouse Logitech,UND,Logitech,Accesorios,150.00,100,3,Mouse inalámbrico
+P0006,Teclado Mecánico,UND,Corsair,Accesorios,450.00,25,3,Teclado RGB
+P0007,Monitor Samsung,UND,Samsung,Periféricos,1200.00,10,3,Monitor 24 pulgadas Full HD
+P0008,Webcam HD,UND,Generico,Accesorios,250.00,50,3,Webcam 1080p USB
