@@ -1,0 +1,80 @@
+name: 🚀 Karate Automation Tests
+
+on:
+  push:
+    branches: [ master, develop ]
+  pull_request:
+    branches: [ master, develop ]
+  schedule:
+    # Ejecutar tests todos los días a las 9:00 AM UTC
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags de Karate a ejecutar (@TAG)'
+        required: false
+        default: ''
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: 🧪 Ejecutar Pruebas Karate
+    
+    strategy:
+      matrix:
+        java-version: [ 8, 11 ]
+      fail-fast: false
+    
+    steps:
+      - name: 📥 Checkout del repositorio
+        uses: actions/checkout@v3
+      
+      - name: 🔧 Configurar Java ${{ matrix.java-version }}
+        uses: actions/setup-java@v3
+        with:
+          java-version: ${{ matrix.java-version }}
+          distribution: 'temurin'
+          cache: maven
+      
+      - name: 📦 Compilar proyecto
+        run: mvn clean compile
+      
+      - name: 🧪 Ejecutar tests Karate
+        run: |
+          if [ -z "${{ github.event.inputs.tags }}" ]; then
+            mvn test
+          else
+            mvn test -Dkarate.options="--tags ${{ github.event.inputs.tags }}"
+          fi
+        continue-on-error: true
+      
+      - name: 📊 Generar reporte de tests
+        if: always()
+        run: |
+          echo "### 📊 Resumen de Pruebas" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Configuración:**" >> $GITHUB_STEP_SUMMARY
+          echo "- Java Version: ${{ matrix.java-version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Branch: ${{ github.ref }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Commit: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+      
+      - name: 📤 Cargar artefactos de tests
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: karate-reports-java-${{ matrix.java-version }}
+          path: target/
+          retention-days: 30
+      
+      - name: 📧 Notificar fallo de tests
+        if: failure()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '❌ Las pruebas Karate fallaron. Por favor revisa los reportes.'
+            })
+

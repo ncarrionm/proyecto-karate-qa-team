@@ -1,4 +1,4 @@
-Feature: Gestión de Productos - AGREGAR PRODUCTO
+Feature: AGREGAR PRODUCTO
 
   Background:
     # Obtener token dinámicamente desde loginAuth.feature

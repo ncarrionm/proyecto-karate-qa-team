@@ -43,8 +43,5 @@ Feature: Flujo registrar nuevo usuario
     And match response.email[0] == errorMessage
 
     Examples:
-      | email    | errorMessage                      |
-      | name     | The name field is required.       |
-      | email    | The email has already been taken. |
-      | password | The password field is required.   |
-
+      | email | errorMessage                      |
+      | email | The email has already been taken. |

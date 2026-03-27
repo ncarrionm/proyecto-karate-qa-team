@@ -1,0 +1,7 @@
+productId,codigo,nombre,medida,marca,categoria,precio,stock,estado,descripcion,expectedStatus
+500,HPuu03,Lapt DELL,UND,Generico,Repuestos,8000.00,10,3,Ploma 14 pulgadas,200
+501,HP0004,Laptop ASUS,UND,Asus,Repuestos,7500.00,15,3,Laptop 15 pulgadas,200
+502,DEL001,Desktop Dell,UND,Dell,Periféricos,5000.00,20,3,Desktop completo,200
+503,LEN001,Laptop Lenovo,UND,Lenovo,Repuestos,6500.00,8,3,Laptop i7 procesador,200
+504,MAC001,MacBook Pro,UND,Apple,Repuestos,12000.00,5,3,MacBook Pro 16 pulgadas,200
+
